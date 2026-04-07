@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSH Keygen Randomart Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="window">
+      <div class="titlebar">
+        <div class="btn btn-red"></div>
+        <div class="btn btn-yellow"></div>
+        <div class="btn btn-green"></div>
+        <span class="title-text">ashley@agora — bash — 80×24</span>
+      </div>
+
+      <div class="screen" id="screen" tabindex="0">
+        <div id="output"></div>
+        <div class="prompt-row" id="prompt-row">
+          <span class="c-p1">ashley@agora</span><span class="c-dim">:</span
+          ><span class="c-p2">~</span><span>$ </span
+          ><span id="typed-text"></span><span class="cursor"></span>
+        </div>
+      </div>
+
+      <!-- Mobile input bar — hidden on desktop -->
+      <div class="mobile-bar" id="mobile-bar">
+        <span class="mobile-prompt"
+          ><span class="c-p1">ashley@agora</span><span class="c-dim">:</span
+          ><span class="c-p2">~</span><span>$ </span></span
+        >
+        <input
+          type="text"
+          id="mobile-input"
+          placeholder=""
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button id="mobile-send">↵</button>
+      </div>
+    </div>
+
+    <script src="terminal.js"></script>
+  </body>
+</html>

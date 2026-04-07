@@ -1,0 +1,298 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1e1e2e;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 24px 16px;
+  font-family: "Menlo", "Monaco", "Courier New", monospace;
+}
+
+/* ── Window ── */
+.window {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #3a3a4a;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Title bar ── */
+.titlebar {
+  background: #2d2d3f;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.btn-red {
+  background: #ff5f57;
+}
+.btn-yellow {
+  background: #febc2e;
+}
+.btn-green {
+  background: #28c840;
+}
+
+.title-text {
+  flex: 1;
+  text-align: center;
+  font-family: -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  color: #8888aa;
+  margin-right: 38px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Screen ── */
+.screen {
+  background: #1a1b26;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c0caf5;
+  height: 540px;
+  overflow-y: auto;
+  overflow-x: auto;
+  cursor: text;
+  outline: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+.screen::-webkit-scrollbar-thumb {
+  background: #3a3a5a;
+  border-radius: 3px;
+}
+
+.line {
+  white-space: pre;
+  min-height: 1.6em;
+}
+
+.prompt-row {
+  display: flex;
+  align-items: center;
+  white-space: pre;
+}
+
+#typed-text {
+  color: #c0caf5;
+}
+
+.cursor {
+  display: inline-block;
+  width: 7.5px;
+  height: 1em;
+  background: #c0caf5;
+  vertical-align: text-bottom;
+  margin-bottom: 1px;
+  animation: blink 1.06s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Mobile input bar ── */
+.mobile-bar {
+  display: none;
+  background: #1a1b26;
+  border-top: 1px solid #2a2d3e;
+  padding: 6px 10px;
+  gap: 0;
+  align-items: center;
+}
+
+.mobile-bar .mobile-prompt {
+  white-space: pre;
+  font-family: "Menlo", "Monaco", "Courier New", monospace;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+.mobile-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  font-family: "Menlo", "Monaco", "Courier New", monospace;
+  font-size: 11.5px;
+  color: #c0caf5;
+  outline: none;
+  -webkit-appearance: none;
+  caret-color: #c0caf5;
+}
+
+.mobile-bar input::placeholder {
+  color: #3b4261;
+}
+
+.mobile-bar button {
+  background: transparent;
+  border: none;
+  color: #565f89;
+  font-family: "Menlo", "Monaco", "Courier New", monospace;
+  font-size: 13px;
+  padding: 6px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-bar button:active {
+  color: #c0caf5;
+}
+
+/* ── Colour classes ── */
+.c-dim {
+  color: #565f89;
+}
+.c-dimmer {
+  color: #3b4261;
+}
+.c-p1 {
+  color: #7aa2f7;
+}
+.c-p2 {
+  color: #9ece6a;
+}
+.c-bord {
+  color: #7aa2f7;
+}
+.c-orng {
+  color: #ff9e64;
+}
+.c-err {
+  color: #f7768e;
+}
+.c-start {
+  color: #9ece6a;
+}
+.c-end {
+  color: #f7768e;
+}
+.c-empty {
+  color: #2a2d3e;
+}
+.c-dot {
+  color: #3d59a1;
+}
+.c-o {
+  color: #7aa2f7;
+}
+.c-plus {
+  color: #7dcfff;
+}
+.c-eq {
+  color: #2ac3de;
+}
+.c-star {
+  color: #b4f9f8;
+}
+.c-B {
+  color: #c3e88d;
+}
+.c-O {
+  color: #ff9e64;
+}
+.c-X {
+  color: #f7768e;
+}
+.c-at {
+  color: #ff757f;
+}
+.c-pct {
+  color: #ffa0b4;
+}
+.c-hash {
+  color: #ffdcd7;
+}
+.c-slash {
+  color: #fff0d0;
+}
+.c-caret {
+  color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .window {
+    max-width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .titlebar {
+    border-radius: 0;
+  }
+
+  .title-text {
+    font-size: 11px;
+  }
+
+  .screen {
+    font-size: 11.5px;
+    flex: 1;
+    height: auto;
+    padding: 10px 10px;
+    overflow-x: hidden;
+  }
+
+  .screen .line,
+  .screen .prompt-row {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* Hide the in-screen prompt row on mobile — input comes from the bar */
+  #prompt-row {
+    display: none;
+  }
+
+  /* Show the mobile input bar */
+  .mobile-bar {
+    display: flex;
+  }
+}
