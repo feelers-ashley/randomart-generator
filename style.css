@@ -98,11 +98,12 @@ body {
 }
 
 .prompt-row {
-  display: flex;
-  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+#input-wrap {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  flex-wrap: wrap;
 }
 
 #typed-text {
