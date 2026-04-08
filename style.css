@@ -308,7 +308,7 @@ body {
   .screen {
     font-size: 16px;
     flex: 1;
-    height: auto;
+    min-height: 0;
     padding: 10px 10px;
   }
 }
