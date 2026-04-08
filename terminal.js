@@ -248,6 +248,7 @@ function submitMobile() {
   mobileInput.value = "";
   mobileInput.blur();
   runCommand(val);
+  setTimeout(scrollBottom, 350);
 }
 
 mobileInput.addEventListener("keydown", (e) => {
