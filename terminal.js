@@ -246,6 +246,7 @@ screen.addEventListener("click", () => screen.focus());
 function submitMobile() {
   const val = mobileInput.value;
   mobileInput.value = "";
+  mobileInput.blur();
   runCommand(val);
 }
 
