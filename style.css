@@ -73,7 +73,7 @@ body {
   color: #c0caf5;
   height: 540px;
   overflow-y: auto;
-  overflow-x: auto;
+  overflow-x: hidden;
   cursor: text;
   outline: none;
   -webkit-overflow-scrolling: touch;
@@ -92,14 +92,17 @@ body {
 }
 
 .line {
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   min-height: 1.6em;
 }
 
 .prompt-row {
   display: flex;
   align-items: center;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
 }
 
 #typed-text {
