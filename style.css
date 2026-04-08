@@ -247,7 +247,30 @@ body {
   color: #ffffff;
 }
 
-/* ── Responsive ── */
+/* ── Touch devices (phones + tablets/iPad) ── */
+@media (pointer: coarse) {
+  /* Hide the in-screen prompt row — input comes from the bar */
+  #prompt-row {
+    display: none;
+  }
+
+  /* Show the mobile input bar */
+  .mobile-bar {
+    display: flex;
+  }
+
+  .screen {
+    overflow-x: hidden;
+  }
+
+  .screen .line,
+  .screen .prompt-row {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+}
+
+/* ── Phone layout (narrow screens) ── */
 @media (max-width: 600px) {
   body {
     padding: 0;
@@ -277,22 +300,39 @@ body {
     flex: 1;
     height: auto;
     padding: 10px 10px;
-    overflow-x: hidden;
+  }
+}
+
+/* ── iPad / tablet layout ── */
+@media (pointer: coarse) and (min-width: 601px) {
+  body {
+    padding: 32px 24px;
+    align-items: flex-start;
   }
 
-  .screen .line,
-  .screen .prompt-row {
-    white-space: pre-wrap;
-    word-break: break-all;
-  }
-
-  /* Hide the in-screen prompt row on mobile — input comes from the bar */
-  #prompt-row {
-    display: none;
-  }
-
-  /* Show the mobile input bar */
-  .mobile-bar {
+  .window {
+    max-width: 720px;
     display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    font-size: 13px;
+    height: 520px;
+    padding: 14px 16px;
+  }
+
+  .mobile-bar {
+    padding: 10px 14px;
+  }
+
+  .mobile-bar .mobile-prompt,
+  .mobile-bar input {
+    font-size: 13px;
+  }
+
+  .mobile-bar button {
+    font-size: 16px;
+    padding: 8px 8px;
   }
 }

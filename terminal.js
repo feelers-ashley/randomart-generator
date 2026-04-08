@@ -216,6 +216,10 @@ mobileInput.addEventListener("keydown", (e) => {
 });
 
 mobileSend.addEventListener("click", submitMobile);
+mobileSend.addEventListener("touchend", (e) => {
+  e.preventDefault();
+  submitMobile();
+});
 
 // Welcome
 output.appendChild(
@@ -224,12 +228,7 @@ output.appendChild(
     "c-dim",
   ])
 );
-output.appendChild(
-  makeLine([
-    'tip: type a message',
-    "c-dimmer",
-  ])
-);
+output.appendChild(makeLine(["tip: type a message", "c-dimmer"]));
 output.appendChild(document.createElement("div"));
 
 screen.focus();
