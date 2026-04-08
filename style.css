@@ -8,7 +8,7 @@ body {
   background: #1e1e2e;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   min-height: 100vh;
   padding: 24px 16px;
   font-family: "Menlo", "Monaco", "Courier New", monospace;
@@ -203,6 +203,9 @@ body {
 }
 .c-end {
   color: #f7768e;
+}
+.c-bishop {
+  color: #e0af68;
 }
 .c-empty {
   color: #2a2d3e;

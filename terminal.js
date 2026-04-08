@@ -49,12 +49,14 @@ function bishop(msg) {
     sy = y;
   const r = seededRand(hashMsg(msg));
   const steps = 64 + msg.length * 4;
+  const path = [[sx, sy]];
   for (let i = 0; i < steps; i++) {
     x = Math.max(0, Math.min(COLS - 1, x + (r() < 0.5 ? -1 : 1)));
     y = Math.max(0, Math.min(ROWS - 1, y + (r() < 0.5 ? -1 : 1)));
     g[y][x]++;
+    path.push([x, y]);
   }
-  return { g, maxV: Math.max(...g.flat()), sx, sy, ex: x, ey: y };
+  return { g, maxV: Math.max(...g.flat()), sx, sy, ex: x, ey: y, path };
 }
 
 // ── DOM helpers ───────────────────────────────────────────────
@@ -81,7 +83,7 @@ function buildOutput(msg) {
   const b64 = btoa(msg + hex)
     .replace(/=/g, "")
     .substring(0, 43);
-  const { g, maxV, sx, sy, ex, ey } = bishop(msg);
+  const { g, maxV, sx, sy, ex, ey, path } = bishop(msg);
   const frag = document.createDocumentFragment();
 
   const pl = (t, c) => frag.appendChild(makeLine([t, c || "c-dim"]));
@@ -92,39 +94,75 @@ function buildOutput(msg) {
   pl("The key's randomart image is:");
   pl("+---[RSA 2048]----+", "c-bord");
 
+  // Build grid DOM — cells are spans we'll update during animation
+  const cells = [];
   for (let row = 0; row < ROWS; row++) {
     const d = document.createElement("div");
     d.className = "line";
     d.appendChild(span("|", "c-bord"));
-
+    const rowCells = [];
     for (let col = 0; col < COLS; col++) {
-      let ch, cls;
-      if (col === sx && row === sy) {
-        ch = "S";
-        cls = "c-start";
-      } else if (col === ex && row === ey) {
-        ch = "E";
-        cls = "c-end";
-      } else {
-        const v = g[row][col];
-        if (!v) {
-          ch = "\u00b7";
-          cls = "c-empty";
-        } else {
-          const idx = Math.round((v / maxV) * (CHARS.length - 1));
-          ch = CHARS[Math.max(0, Math.min(CHARS.length - 1, idx))];
-          cls = CHAR_CLASS[ch] || "";
-        }
-      }
-      d.appendChild(span(ch, cls));
+      const s = span("\u00b7", "c-empty");
+      d.appendChild(s);
+      rowCells.push(s);
     }
-
     d.appendChild(span("|", "c-bord"));
     frag.appendChild(d);
+    cells.push(rowCells);
   }
 
   pl("+----[SHA256]-----+", "c-bord");
   frag.appendChild(document.createElement("div"));
+
+  // Animate the bishop's walk
+  const visits = Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
+  const stepsPerFrame = Math.max(1, Math.ceil(path.length / 120));
+  let frame = 0;
+
+  function renderFrame(bishopX, bishopY, done) {
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
+        let ch, cls;
+        if (done && col === sx && row === sy) {
+          ch = "S";
+          cls = "c-start";
+        } else if (done && col === ex && row === ey) {
+          ch = "E";
+          cls = "c-end";
+        } else if (!done && col === bishopX && row === bishopY) {
+          ch = "\u2588";
+          cls = "c-bishop";
+        } else {
+          const v = visits[row][col];
+          if (!v) {
+            ch = "\u00b7";
+            cls = "c-empty";
+          } else {
+            const idx = Math.round((v / maxV) * (CHARS.length - 1));
+            ch = CHARS[Math.max(0, Math.min(CHARS.length - 1, idx))];
+            cls = CHAR_CLASS[ch] || "";
+          }
+        }
+        cells[row][col].textContent = ch;
+        cells[row][col].className = cls;
+      }
+    }
+  }
+
+  renderFrame(sx, sy, false);
+
+  const timer = setInterval(() => {
+    for (let i = 0; i < stepsPerFrame && frame < path.length - 1; i++) {
+      frame++;
+      const [px, py] = path[frame];
+      visits[py][px]++;
+    }
+    const done = frame === path.length - 1;
+    const [bx, by] = path[frame];
+    renderFrame(bx, by, done);
+    if (done) clearInterval(timer);
+  }, 30);
+
   return frag;
 }
 
