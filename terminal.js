@@ -215,10 +215,17 @@ function runCommand(raw) {
 
 const output = document.getElementById("output");
 const typedText = document.getElementById("typed-text");
+const inputWrap = document.getElementById("input-wrap");
 const screen = document.getElementById("screen");
 const mobileInput = document.getElementById("mobile-input");
 const mobileSend = document.getElementById("mobile-send");
 let buf = "";
+
+function setBuf(val) {
+  buf = val;
+  typedText.textContent = buf;
+  inputWrap.classList.toggle("placeholder", buf.length === 0);
+}
 
 function scrollBottom() {
   screen.scrollTop = screen.scrollHeight;
@@ -228,14 +235,11 @@ function scrollBottom() {
 screen.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     runCommand(buf);
-    buf = "";
-    typedText.textContent = "";
+    setBuf("");
   } else if (e.key === "Backspace") {
-    buf = buf.slice(0, -1);
-    typedText.textContent = buf;
+    setBuf(buf.slice(0, -1));
   } else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
-    buf += e.key;
-    typedText.textContent = buf;
+    setBuf(buf + e.key);
   }
   e.preventDefault();
 });
@@ -268,7 +272,7 @@ output.appendChild(
     "c-dim",
   ])
 );
-output.appendChild(makeLine(["tip: type a message", "c-dimmer"]));
 output.appendChild(document.createElement("div"));
 
+setBuf("");
 screen.focus();
